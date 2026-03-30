@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philippine Sport Show 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple-dark: #1a0533;
+      --purple-mid: #4b0082;
+      --purple-light: #7c3aed;
+      --purple-grad: linear-gradient(135deg, #1a0533 0%, #4b0082 50%, #7c3aed 100%);
+      --neon: #39ff14;
+      --neon-light: #a8ff78;
+      --white: #ffffff;
+      --gray: #f0f0f8;
+      --text-dark: #1a0533;
+      --text-light: #ffffffcc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26,5,51,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(57,255,20,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--neon); }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--neon); }
+
+    .nav-cta {
+      background: var(--neon);
+      color: var(--purple-dark) !important;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 4px 20px rgba(57,255,20,0.5) !important;
+      color: var(--purple-dark) !important;
+    }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 100vh;
+      background: var(--purple-grad);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+
+    /* animated background spheres */
+    #home::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(57,255,20,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -100px; right: -100px;
+      animation: float1 8s ease-in-out infinite;
+    }
+    #home::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(124,58,237,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: 50px; left: -80px;
+      animation: float2 10s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+    @keyframes float2 {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(20px) scale(0.95); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 40px 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(57,255,20,0.15);
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .hero-title .accent { color: var(--neon); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--text-light);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+
+    .hero-date {
+      font-size: 1rem;
+      color: var(--neon);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--neon);
+      color: var(--purple-dark);
+      border: none;
+      padding: 16px 40px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(57,255,20,0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 14px 38px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-3px);
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(57,255,20,0.2);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 28px 48px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      flex: 1;
+      min-width: 160px;
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--neon);
+      display: block;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 90px 5%; }
+
+    .section-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--purple-light), var(--purple-mid));
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--purple-dark);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: #555;
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    /* ===== WHY EXHIBIT ===== */
+    #exhibit { background: var(--gray); }
+
+    .exhibit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-cards { display: flex; flex-direction: column; gap: 20px; }
+
+    .why-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      box-shadow: 0 4px 20px rgba(75,0,130,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-left: 4px solid transparent;
+    }
+    .why-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 8px 30px rgba(75,0,130,0.15);
+      border-left-color: var(--neon);
+    }
+
+    .why-icon {
+      font-size: 2rem;
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--purple-mid), var(--purple-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .why-text h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+    }
+    .why-text p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+    .booth-panel {
+      background: var(--purple-grad);
+      border-radius: 24px;
+      padding: 40px 36px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .booth-panel::after {
+      content: '🏟️';
+      position: absolute;
+      font-size: 8rem;
+      right: -20px;
+      bottom: -20px;
+      opacity: 0.1;
+    }
+
+    .booth-panel h3 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .booth-panel .sub { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 28px; }
+
+    .booth-pkg {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+    .booth-pkg:hover { background: rgba(57,255,20,0.15); border-color: var(--neon); }
+    .booth-pkg.featured {
+      background: rgba(57,255,20,0.15);
+      border-color: var(--neon);
+    }
+
+    .pkg-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pkg-name { font-weight: 700; font-size: 1rem; }
+    .pkg-price { font-weight: 900; color: var(--neon); font-size: 1.2rem; }
+    .pkg-size { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .pkg-badge {
+      background: var(--neon);
+      color: var(--purple-dark);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .booth-cta-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .booth-btn {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .booth-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+    /* ===== VISIT ===== */
+    #visit { background: var(--white); }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .benefits-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--gray);
+      border-radius: 14px;
+      transition: transform 0.2s;
+    }
+    .benefit-item:hover { transform: translateX(6px); }
+
+    .benefit-check {
+      width: 36px; height: 36px;
+      background: var(--purple-grad);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon);
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .benefit-text { font-size: 0.95rem; font-weight: 600; color: var(--purple-dark); }
+
+    .register-card {
+      background: var(--purple-grad);
+      border-radius: 28px;
+      padding: 48px 40px;
+      text-align: center;
+      color: var(--white);
+    }
+    .register-card .emoji { font-size: 3.5rem; margin-bottom: 16px; }
+    .register-card h3 { font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
+    .register-card p { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 28px; line-height: 1.7; }
+
+    .register-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-input {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.5); }
+    .form-input:focus { border-color: var(--neon); }
+
+    .form-select {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+    .form-select option { background: var(--purple-dark); }
+
+    /* ===== CATEGORIES ===== */
+    #categories { background: var(--purple-dark); }
+    #categories .section-title { color: var(--white); }
+    #categories .section-desc { color: rgba(255,255,255,0.6); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 32px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--neon);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .cat-card:hover {
+      background: rgba(57,255,20,0.1);
+      border-color: var(--neon);
+      transform: translateY(-6px);
+    }
+    .cat-card:hover::before { transform: scaleX(1); }
+
+    .cat-emoji { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+    .cat-name { color: var(--white); font-weight: 700; font-size: 0.95rem; }
+    .cat-sub { color: rgba(255,255,255,0.5); font-size: 0.78rem; margin-top: 6px; }
+
+    /* ===== VENUE ===== */
+    #venue { background: var(--gray); }
+
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .info-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .info-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .info-dot {
+      width: 44px; height: 44px;
+      background: var(--purple-grad);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .info-item h4 { font-size: 0.8rem; color: #999; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .info-item p { font-size: 1rem; font-weight: 700; color: var(--purple-dark); }
+
+    .map-placeholder {
+      border-radius: 24px;
+      overflow: hidden;
+      height: 340px;
+      background: linear-gradient(135deg, #1a0533, #4b0082);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+    }
+    .map-label {
+      position: relative;
+      text-align: center;
+      color: var(--white);
+    }
+    .map-label .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    .map-label h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+    .map-label p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: var(--purple-grad);
+      text-align: center;
+    }
+    #contact .section-title { color: var(--white); }
+    #contact .section-desc { color: rgba(255,255,255,0.7); margin: 0 auto 48px; }
+
+    .contact-channels {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 30px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .channel-btn:hover {
+      background: rgba(57,255,20,0.2);
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-3px);
+    }
+    .channel-icon { font-size: 1.3rem; }
+
+    .contact-cta-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0d0120;
+      padding: 40px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 1px solid rgba(57,255,20,0.15);
+    }
+    .footer-brand { font-weight: 900; color: var(--white); font-size: 1rem; }
+    .footer-brand span { color: var(--neon); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--neon); }
+    .footer-copy { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .float-group {
+      position: fixed;
+      right: 24px;
+      bottom: 32px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .float-btn {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .float-btn:hover { transform: scale(1.15); box-shadow: 0 6px 28px rgba(0,0,0,0.4); }
+
+    .float-wa { background: #25D366; }
+    .float-wc { background: #07C160; }
+    .float-top { background: var(--purple-mid); font-size: 1rem; color: var(--white); }
+
+    /* ===== TOOLTIP ===== */
+    .float-btn { position: relative; }
+    .float-tip {
+      position: absolute;
+      right: 62px;
+      background: rgba(26,5,51,0.95);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      border: 1px solid rgba(57,255,20,0.3);
+    }
+    .float-btn:hover .float-tip { opacity: 1; }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .exhibit-grid, .visit-grid, .venue-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-links { display: none; }
+      .stat-item { padding: 20px 28px; }
+      .stat-num { font-size: 1.7rem; }
+    }
+    @media (max-width: 600px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-btns { flex-direction: column; align-items: center; }
+      section { padding: 64px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a class="nav-logo" href="#home">PSS <span>2026</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#exhibit">Exhibit</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#venue">Venue</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="hero-inner reveal">
+    <div class="hero-badge">📍 Manila · October 2026</div>
+    <h1 class="hero-title">
+      PHILIPPINE<br>
+      SPORT SHOW<br>
+      <span class="accent">2026</span>
+    </h1>
+    <p class="hero-sub">Connect with buyers and expand in Southeast Asia</p>
+    <p class="hero-date">📅 October 8–10, 2026 &nbsp;|&nbsp; 🏛️ SMX Convention Center, Manila</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#exhibit">🏟️ Exhibit Now</a>
+      <a class="btn-outline" href="#visit">🎫 Register to Visit</a>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar" style="position:absolute;bottom:0;left:0;right:0;">
+    <div class="stat-item">
+      <span class="stat-num">5,000<span style="font-size:1.4rem">+</span></span>
+      <span class="stat-label">Buyers</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">200<span style="font-size:1.4rem">+</span></span>
+      <span class="stat-label">Exhibitors</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">15<span style="font-size:1.4rem">+</span></span>
+      <span class="stat-label">Countries</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">8,000</span>
+      <span class="stat-label">SQM Exhibition Area</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXHIBIT ===== -->
+<section id="exhibit">
+  <div class="exhibit-grid">
+    <!-- Left: Why Exhibit -->
+    <div class="reveal">
+      <span class="section-tag">For Exhibitors</span>
+      <h2 class="section-title">Why Exhibit at PSS 2026?</h2>
+      <p class="section-desc">The premier platform for Chinese brands entering Southeast Asia's booming sports market.</p>
+      <div class="why-cards">
+        <div class="why-card">
+          <div class="why-icon">🌏</div>
+          <div class="why-text">
+            <h3>Access the SE Asia Market</h3>
+            <p>Direct entry to the Philippines and broader Southeast Asian sports industry with a single presence.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <div class="why-text">
+            <h3>Meet Top Distributors</h3>
+            <p>Face-to-face meetings with pre-qualified distributors, retailers, and gym chains from 15+ countries.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📣</div>
+          <div class="why-text">
+            <h3>Build Your Brand</h3>
+            <p>Showcase your brand on an international stage with live demos, product launches, and media exposure.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🏭</div>
+          <div class="why-text">
+            <h3>OEM & ODM Opportunities</h3>
+            <p>Connect with buyers seeking OEM/ODM partners for fitness, apparel, and sports equipment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Booth Packages -->
+    <div class="booth-panel reveal">
+      <h3>Booth Packages</h3>
+      <p class="sub">Flexible options for every budget and goal</p>
+
+      <div class="booth-pkg">
+        <div class="pkg-row">
+          <div>
+            <div class="pkg-name">Standard Booth</div>
+            <div class="pkg-size">9 sqm — Shell scheme</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booth-pkg featured">
+        <div class="pkg-row">
+          <div>
+            <div class="pkg-name">Premium Booth</div>
+            <div class="pkg-size">18 sqm — Corner position</div>
+            <div class="pkg-badge">⭐ Most Popular</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booth-pkg">
+        <div class="pkg-row">
+          <div>
+            <div class="pkg-name">Brand Pavilion</div>
+            <div class="pkg-size">36 sqm+ — Custom design</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booth-cta-row">
+        <a class="booth-btn btn-primary" href="#contact">Book a Booth</a>
+        <a class="booth-btn btn-outline" href="#contact" style="border-color:rgba(255,255,255,0.4);color:#fff;">📄 Download Brochure</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section id="visit">
+  <div class="visit-grid">
+    <!-- Left: Register Card -->
+    <div class="register-card reveal">
+      <div class="emoji">🎟️</div>
+      <h3>Register to Visit</h3>
+      <p>Free entry for qualified buyers, gym owners, retailers &amp; sports professionals. Discover the latest products from China and the world.</p>
+      <form class="register-form" onsubmit="return false;">
+        <input class="form-input" type="text" placeholder="Full Name" />
+        <input class="form-input" type="email" placeholder="Email Address" />
+        <input class="form-input" type="text" placeholder="Company / Organization" />
+        <select class="form-select">
+          <option value="" disabled selected>— Your Role —</option>
+          <option>Buyer / Retailer</option>
+          <option>Gym / Fitness Center Owner</option>
+          <option>Distributor / Importer</option>
+          <option>Sports Coach / Trainer</option>
+          <option>Media / Press</option>
+          <option>Other</option>
+        </select>
+        <button class="btn-primary" type="submit" style="width:100%;padding:15px;">🎫 Register Now — FREE</button>
+      </form>
+    </div>
+
+    <!-- Right: Benefits -->
+    <div class="reveal">
+      <span class="section-tag">For Visitors</span>
+      <h2 class="section-title">Why You Should Visit</h2>
+      <p class="section-desc">The smartest way to source sports products, find OEM partners, and stay ahead of industry trends.</p>
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <span class="benefit-text">Free registration — open to all qualified buyers</span>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <span class="benefit-text">Source directly from 200+ manufacturers & brands</span>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <span class="benefit-text">OEM sourcing — custom products at factory prices</span>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <span class="benefit-text">Live product demos & interactive experiences</span>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <span class="benefit-text">Networking with 5,000+ industry professionals</span>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <span class="benefit-text">Exclusive deals and show-only pricing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="categories">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <span class="section-tag">Product Categories</span>
+    <h2 class="section-title" style="color:#fff;">Explore What's on Show</h2>
+    <p class="section-desc" style="margin:0 auto 48px;color:rgba(255,255,255,0.6);">From gym equipment to outdoor adventure gear — all the categories you need under one roof.</p>
+    <div class="cat-grid reveal">
+      <div class="cat-card">
+        <span class="cat-emoji">🏀</span>
+        <div class="cat-name">Basketball</div>
+        <div class="cat-sub">Equipment, hoops & accessories</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">🎾</span>
+        <div class="cat-name">Pickleball</div>
+        <div class="cat-sub">Paddles, balls & court gear</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">🥊</span>
+        <div class="cat-name">Boxing</div>
+        <div class="cat-sub">Gloves, bags & training equipment</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">🏖️</span>
+        <div class="cat-name">Beach Gear</div>
+        <div class="cat-sub">Volleyball, frisbee & leisure</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">🌊</span>
+        <div class="cat-name">Water Sports</div>
+        <div class="cat-sub">Surfing, diving & marine gear</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">💪</span>
+        <div class="cat-name">Fitness</div>
+        <div class="cat-sub">Gym equipment & accessories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VENUE ===== -->
+<section id="venue">
+  <div class="venue-grid">
+    <div class="reveal">
+      <span class="section-tag">Show Info</span>
+      <h2 class="section-title">Event Details</h2>
+      <p class="section-desc">Everything you need to know about attending the Philippines Sports &amp; Fitness Expo 2026.</p>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-dot">📅</div>
+          <div>
+            <h4>Date</h4>
+            <p>October 8–10, 2026</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot">🏛️</div>
+          <div>
+            <h4>Venue</h4>
+            <p>SMX Convention Center Manila</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Seashell Lane, Mall of Asia Complex, Pasay City, Metro Manila, Philippines</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot">🕘</div>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>09:00 – 18:00 (All show days)</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot">📐</div>
+          <div>
+            <h4>Exhibition Area</h4>
+            <p>8,000 sqm across multiple halls</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="map-placeholder">
+        <div class="map-label">
+          <span class="icon">📍</span>
+          <h3>SMX Convention Center</h3>
+          <p>Mall of Asia Complex<br>Pasay City, Metro Manila</p>
+          <a href="https://maps.google.com" target="_blank" style="display:inline-block;margin-top:16px;" class="btn-primary">🗺️ Open in Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <span class="section-tag" style="background:rgba(57,255,20,0.2);color:var(--neon);border:1px solid var(--neon);">Get in Touch</span>
+  <h2 class="section-title">Ready to Join PSS 2026?</h2>
+  <p class="section-desc">Reach us on WhatsApp or WeChat — our team is ready to assist exhibitors and visitors.</p>
+  <div class="contact-channels">
+    <a class="channel-btn" href="#">
+      <span class="channel-icon">💬</span>
+      WhatsApp Us
+    </a>
+    <a class="channel-btn" href="#">
+      <span class="channel-icon">📱</span>
+      WeChat: PSS2026PH
+    </a>
+    <a class="channel-btn" href="mailto:yuwangyang@hyfairs.com">
+      <span class="channel-icon">📧</span>
+      yuwangyang@hyfairs.com
+    </a>
+  </div>
+  <div class="contact-cta-row">
+    <a class="btn-primary" href="#exhibit">🏟️ Book a Booth</a>
+    <a class="btn-outline" href="#visit" style="border-color:rgba(255,255,255,0.4);color:#fff;">🎫 Register to Visit</a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-brand">Philippine Sport Show <span>2026</span></div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#exhibit">Exhibit</a>
+    <a href="#visit">Visit</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 PSFE. All rights reserved.</div>
+</footer>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<div class="float-group">
+  <a class="float-btn float-wa" href="#" title="WhatsApp">
+    <span class="float-tip">WhatsApp</span>
+    💬
+  </a>
+  <a class="float-btn float-wc" href="#" title="WeChat">
+    <span class="float-tip">WeChat</span>
+    📱
+  </a>
+  <a class="float-btn float-top" href="#home" title="Back to top">
+    <span class="float-tip">Top</span>
+    ↑
+  </a>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Navbar background on scroll
+  const navEl = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navEl.style.background = 'rgba(26,5,51,0.98)';
+    } else {
+      navEl.style.background = 'rgba(26,5,51,0.92)';
+    }
+  });
+
+  // Smooth stat counter animation
+  function animateCounter(el, target) {
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.dataset.val = Math.floor(current);
+    }, 20);
+  }
+
+  // Register form feedback
+  document.querySelector('.register-form button').addEventListener('click', function(e) {
+    e.preventDefault();
+    const btn = this;
+    btn.textContent = '✅ Registration Submitted!';
+    btn.style.background = '#25D366';
+    setTimeout(() => {
+      btn.textContent = '🎫 Register Now — FREE';
+      btn.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
